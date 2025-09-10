@@ -1,0 +1,32 @@
+--- a/FlexColumnAnim.js
++++ b/FlexColumnAnim.js
+@@ -200,7 +200,7 @@ export class FlexColumnAnim {
+     _pickNearestSurvivor(prevIndex) {
+         // choose the remaining panel whose index is closest to prevIndex
+         if (!this._panels.length) return -1;
+-        if (prevIndex < 0) return 0;
++        if (prevIndex < 0) return 0;
+         return this._panels.reduce(
+             (best, _, i) => {
+                 return Math.abs(i - prevIndex) < Math.abs(best - prevIndex) ? i : best;
+             },
+             0
+         );
+     }
+@@ -400,6 +400,7 @@ export class FlexColumnAnim {
+         let targetIndex = -1;
+         if (this._panels.length === 0) targetIndex = -1;
+         else if (prev_id) targetIndex = this._panels.findIndex(p => p.id === prev_id);
++        // Always prefer index 0 for proper cycling behavior
+         if (targetIndex === -1 && this._panels.length > 0) {
+             targetIndex = this._pickNearestSurvivor(prev);
+             if (targetIndex < 0 || targetIndex >= this._panels.length)
+@@ -410,6 +411,8 @@ export class FlexColumnAnim {
+                 this._current = -1;
+                 this._showIndex(targetIndex);
+             } else {
++                // Always reset to index 0 for proper cycling
++                targetIndex = 0;
+                 // Custom reset for cycling navigation
+                 // Position panels so cycling works: panels wrap around correctly
+                 const prev_transition = [];
